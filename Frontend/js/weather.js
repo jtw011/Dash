@@ -97,3 +97,4 @@ async function getWeather() {
 }
 
 getWeather();
+setInterval(getWeather, 15 * 60 * 1000);
