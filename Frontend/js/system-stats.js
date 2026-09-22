@@ -17,81 +17,48 @@ async function loadSystemStats() {
 
         console.log("System stats:", stats);
 
-        const statsElement =
-            document.getElementById("system-stats");
+        // CPU
+        document.getElementById("cpu-value").textContent =
+            `${stats.cpu}%`;
 
-        if (!statsElement) return;
+        document.getElementById("cpu-bar").style.width =
+            `${stats.cpu}%`;
 
-        statsElement.innerHTML = `
-            <div class="stat">
 
-                <div class="stat-header">
-                    <span>CPU</span>
-                    <strong>${stats.cpu}%</strong>
-                </div>
+        // Memory
+        document.getElementById("memory-value").textContent =
+            `${stats.memory}%`;
 
-                <div class="stat-bar">
-                    <div
-                        class="stat-fill"
-                        style="width: ${stats.cpu}%">
-                    </div>
-                </div>
+        document.getElementById("memory-bar").style.width =
+            `${stats.memory}%`;
 
-            </div>
 
-            <div class="stat">
+        // Storage
+        document.getElementById("storage-value").textContent =
+            `${stats.storage} GB / ${stats.storageTotal} GB`;
 
-                <div class="stat-header">
-                    <span>Memory</span>
-                    <strong>${stats.memory}%</strong>
-                </div>
+        const storagePercent =
+            (stats.storage / stats.storageTotal) * 100;
 
-                <div class="stat-bar">
-                    <div
-                        class="stat-fill"
-                        style="width: ${stats.memory}%">
-                    </div>
-                </div>
+        document.getElementById("storage-bar").style.width =
+            `${storagePercent}%`;
 
-            </div>
 
-            <div class="stat">
+        // Temperature
+        document.getElementById("temperature-value").textContent =
+            stats.temperature !== null
+                ? `${stats.temperature}°C`
+                : "N/A";
 
-                <div class="stat-header">
-                    <span>Storage</span>
 
-                    <strong>
-                        ${stats.storage} GB /
-                        ${stats.storageTotal} GB
-                    </strong>
-                </div>
-
-                <div class="stat-bar">
-                    <div
-                        class="stat-fill"
-                        style="
-                            width:
-                            ${(stats.storage / stats.storageTotal) * 100}%;
-                        ">
-                    </div>
-                </div>
-
-            </div>
-        `;
+        // Uptime
+        document.getElementById("uptime-value").textContent =
+            stats.uptime;
 
     } catch (error) {
 
         console.error("System stats error:", error);
 
-        const statsElement =
-            document.getElementById("system-stats");
-
-        if (statsElement) {
-
-            statsElement.innerHTML = `
-                <p>System stats unavailable</p>
-            `;
-        }
     }
 }
 

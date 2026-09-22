@@ -62,11 +62,59 @@
             
 
     <section class="card system-stats">
-        <h2>System Stats</h2>
-        <!-- System stats content -->
-       <div id="system-stats"></div>
+    <h2>System Stats</h2>
 
-    </section>
+    <div id="system-stats">
+
+        <div class="stat">
+            <div class="stat-header">
+                <span>CPU</span>
+                <strong id="cpu-value">--%</strong>
+            </div>
+
+            <div class="stat-bar">
+                <div id="cpu-bar" class="stat-fill"></div>
+            </div>
+        </div>
+
+        <div class="stat">
+            <div class="stat-header">
+                <span>Memory</span>
+                <strong id="memory-value">--%</strong>
+            </div>
+
+            <div class="stat-bar">
+                <div id="memory-bar" class="stat-fill"></div>
+            </div>
+        </div>
+
+        <div class="stat">
+            <div class="stat-header">
+                <span>Storage</span>
+                <strong id="storage-value">--</strong>
+            </div>
+
+            <div class="stat-bar">
+                <div id="storage-bar" class="stat-fill"></div>
+            </div>
+        </div>
+
+        <div class="stat">
+            <div class="stat-header">
+                <span>Temperature</span>
+                <strong id="temperature-value">--</strong>
+            </div>
+        </div>
+
+        <div class="stat">
+            <div class="stat-header">
+                <span>Uptime</span>
+                <strong id="uptime-value">--</strong>
+            </div>
+        </div>
+
+    </div>
+</section>
 
     <section class="card assistant">
         <h2>Dash Assistant</h2>
