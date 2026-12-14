@@ -116,11 +116,27 @@
     </div>
 </section>
 
-    <section class="card assistant">
-        <h2>Dash Assistant</h2>
-        <!-- AI Assistant content -->
-        <p>Ask me anything!</p>
-    </section>
+<section class="card assistant">
+    <h2>Dash Assistant</h2>
+
+    <div id="assistant-chat" aria-live="polite">
+        <p>Dash: Hello! How can I help?</p>
+    </div>
+
+    <form id="assistant-form">
+        <input
+            id="assistant-input"
+            type="text"
+            placeholder="Ask Dash something..."
+            autocomplete="off"
+        >
+
+        <button type="submit" id="assistant-send">Send</button>
+        <button type="button" id="assistant-mic">Speak</button>
+    </form>
+
+    <p id="assistant-status">Ready</p>
+</section>
 
 
 </div>
@@ -132,6 +148,7 @@
 <script src="js/github.js"></script>
 <script src="js/spotify.js"></script>
 <script src="js/system-stats.js"></script>
+<script src="js/assistant.js"></script>
 
 </body>
 </html>
