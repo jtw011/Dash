@@ -4,7 +4,8 @@ const { google } = require("googleapis");
 
 const {
     chatWithAssistant,
-    handleVoiceAssistant
+    handleVoiceAssistant,
+    synthesizeSpeech
 } = require("./assistant");
 
 const {
@@ -108,6 +109,44 @@ const server = http.createServer(async (req, res) => {
 
         return;
     }
+
+    // Dash AI Assistant - Text to Speech
+if (req.method === "POST" && req.url === "/api/assistant/speak") {
+    try {
+        let body = "";
+
+        for await (const chunk of req) {
+            body += chunk;
+
+            if (body.length > 100 * 1024) {
+                throw new Error("Request too large");
+            }
+        }
+
+        const { text } = JSON.parse(body);
+        const audio = await synthesizeSpeech(text);
+
+        res.writeHead(200, {
+            "Content-Type": "audio/wav",
+            "Content-Length": audio.length
+        });
+
+        res.end(audio);
+
+    } catch (error) {
+        console.error("Assistant speech error:", error);
+
+        res.writeHead(500, {
+            "Content-Type": "application/json"
+        });
+
+        res.end(JSON.stringify({
+            error: "Unable to generate speech."
+        }));
+    }
+
+    return;
+}
 
     // Start Google authorization
     if (req.url === "/auth/google") {

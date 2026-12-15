@@ -20,6 +20,17 @@ const WHISPER_MODEL = path.join(
     "whisper.cpp/models/ggml-base.en.bin"
 );
 
+const PIPER_PYTHON = path.join(
+    os.homedir(),
+    "piper-tts/.venv/bin/python"
+);
+
+const PIPER_VOICE_DIR = path.join(
+    os.homedir(),
+    "piper-tts/voices"
+);
+
+
 async function chatWithAssistant(message) {
     if (!message || typeof message !== "string") {
         throw new Error("A message is required.");
@@ -123,6 +134,48 @@ async function transcribeAudio(audioBase64, mimeType = "audio/webm") {
     }
 }
 
+async function synthesizeSpeech(text) {
+    if (!text || typeof text !== "string") {
+        throw new Error("Text is required for speech.");
+    }
+
+    if (text.length > 5000) {
+        throw new Error("Speech text is too long.");
+    }
+
+    const tempDir = await fs.mkdtemp(
+        path.join(os.tmpdir(), "dash-speech-")
+    );
+
+    const outputPath = path.join(tempDir, "speech.wav");
+
+    try {
+        await execFileAsync(PIPER_PYTHON, [
+            "-m",
+            "piper",
+            "-m",
+            "en_US-lessac-medium",
+            "-f",
+            outputPath,
+            "--data-dir",
+            PIPER_VOICE_DIR,
+            "--",
+            text
+        ], {
+            timeout: 120000,
+            maxBuffer: 5 * 1024 * 1024
+        });
+
+        return await fs.readFile(outputPath);
+
+    } finally {
+        await fs.rm(tempDir, {
+            recursive: true,
+            force: true
+        });
+    }
+}
+
 async function handleVoiceAssistant(audioBase64, mimeType) {
     const transcript = await transcribeAudio(audioBase64, mimeType);
 
@@ -144,5 +197,6 @@ async function handleVoiceAssistant(audioBase64, mimeType) {
 module.exports = {
     chatWithAssistant,
     transcribeAudio,
-    handleVoiceAssistant
+    handleVoiceAssistant,
+    synthesizeSpeech
 };
